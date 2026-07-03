@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DS Now - Agreement Link Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-container">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="logo-svg">
+                    <!-- Sun/Circle -->
+                    <circle cx="70" cy="30" r="12" stroke="#f26522" stroke-width="5" fill="none" />
+                    <!-- Truck Box -->
+                    <rect x="15" y="38" width="40" height="32" rx="3" stroke="#12284c" stroke-width="5" fill="none" />
+                    <!-- Cab -->
+                    <path d="M 55 48 L 70 48 L 80 58 L 80 70 L 55 70 Z" stroke="#12284c" stroke-width="5" fill="none" stroke-linejoin="round" />
+                    <!-- Wheels -->
+                    <circle cx="30" cy="74" r="7" stroke="#12284c" stroke-width="5" fill="#ffffff" />
+                    <circle cx="68" cy="74" r="7" stroke="#12284c" stroke-width="5" fill="#ffffff" />
+                </svg>
+            </div>
+            <h1 class="brand-name">DS NOW</h1>
+            <p class="brand-subtitle">Sales Portal: Agreement Link Generator</p>
+        </header>
+
+        <section class="generator-card">
+            <h2 class="step-title">Create Custom Dispatch Agreement Link</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
+                Fill out the terms agreed with the carrier below. This will generate a unique link to send to the carrier. The terms will be pre-filled and locked for security.
+            </p>
+
+            <form id="generator-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="agentName">Sales Agent Name *</label>
+                        <input type="text" id="agentName" placeholder="e.g. Sarah Jenkins" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="carrierPrefill">Carrier Legal Name (Optional prefill)</label>
+                        <input type="text" id="carrierPrefill" placeholder="e.g. Rapid Transport LLC">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rateType">Payment Rate Type *</label>
+                        <select id="rateType" required>
+                            <option value="percentage">Percentage (%)</option>
+                            <option value="flat">Flat Rate ($)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rateValue">Rate Value *</label>
+                        <input type="text" id="rateValue" placeholder="e.g. 7 or 150" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="billingFrequency">Billing Frequency & Terms *</label>
+                        <select id="billingFrequency" required>
+                            <option value="weekly">Billed after each load, payable at every end of the week on Fridays</option>
+                            <option value="immediate">Billed immediately after each load delivery</option>
+                            <option value="biweekly">Billed bi-weekly on alternating Fridays</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="margin-top: 1.5rem; text-align: right;">
+                    <button type="submit" class="btn-accent">
+                        Generate Agreement Link
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M4.715 6.542 3.343 7.914a3 3 0 1 0 4.243 4.243l1.828-1.829A3 3 0 0 0 8.586 5.5L8 6.086a1 1 0 0 0-.154.199 2 2 0 0 1 .861 3.337L6.88 11.45a2 2 0 1 1-2.83-2.83l.793-.792a4 4 0 0 1-.128-1.287z"/>
+                            <path d="M6.586 10.5 7 9.914a1 1 0 0 0 .154-.199 2 2 0 0 1-.861-3.337L8.12 4.55a2 2 0 1 1 2.83 2.83l-.793.792a4 4 0 0 1 .128 1.287l1.372-1.372a3 3 0 1 0-4.243-4.243L5.657 7.67a3 3 0 0 0 .929 2.83z"/>
+                        </svg>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Result Box -->
+            <div id="resultBox" class="result-box">
+                <h3 style="font-size: 1rem; color: var(--primary); margin-bottom: 0.5rem; font-weight: 600;">Generated Agreement Link</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+                    Copy this link and send it to your carrier via email, SMS, or WhatsApp.
+                </p>
+                <div class="copy-wrapper">
+                    <input type="text" id="generatedUrl" class="url-input" readonly>
+                    <button id="copyBtn" class="btn-primary" style="padding: 0.5rem 1.25rem; font-size: 0.88rem; border-radius: 6px;">Copy Link</button>
+                </div>
+                <div id="copySuccess" style="color: var(--success); font-size: 0.85rem; font-weight: 500; margin-top: 0.5rem; display: none;">
+                    ✓ Copied to clipboard! Ready to send.
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer-credit">
+            Powered by DS Now Carrier Onboarding Portal
+        </footer>
+    </div>
+
+    <script src="generator.js"></script>
+</body>
+</html>

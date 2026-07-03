@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DS Now - Carrier Onboarding & Dispatch Agreement</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- html2pdf.js for client-side PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- JSZip for client-side file packaging -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-container">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="logo-svg">
+                    <!-- Sun/Circle -->
+                    <circle cx="70" cy="30" r="12" stroke="#f26522" stroke-width="5" fill="none" />
+                    <!-- Truck Box -->
+                    <rect x="15" y="38" width="40" height="32" rx="3" stroke="#12284c" stroke-width="5" fill="none" />
+                    <!-- Cab -->
+                    <path d="M 55 48 L 70 48 L 80 58 L 80 70 L 55 70 Z" stroke="#12284c" stroke-width="5" fill="none" stroke-linejoin="round" />
+                    <!-- Wheels -->
+                    <circle cx="30" cy="74" r="7" stroke="#12284c" stroke-width="5" fill="#ffffff" />
+                    <circle cx="68" cy="74" r="7" stroke="#12284c" stroke-width="5" fill="#ffffff" />
+                </svg>
+            </div>
+            <h1 class="brand-name">DS NOW</h1>
+            <p class="brand-subtitle">Carrier Onboarding & Agreement Portal</p>
+        </header>
+
+        <!-- Stepper -->
+        <div class="stepper">
+            <div class="stepper-progress" id="stepper-progress"></div>
+            <div class="step-dot active" data-step="1">1</div>
+            <div class="step-dot" data-step="2">2</div>
+            <div class="step-dot" data-step="3">3</div>
+            <div class="step-dot" data-step="4">4</div>
+        </div>
+
+        <form id="agreement-form">
+            <!-- STEP 1: WELCOME & DETAILS -->
+            <div class="step-content active" data-step="1">
+                <h2 class="step-title">
+                    <span style="color: var(--accent);">01.</span> Carrier & Contact Information
+                </h2>
+                
+                <!-- Terms Notice (populated from Query Params) -->
+                <div id="prefill-notice" class="info-box highlight" style="display: none;">
+                    <h3>Agreed Payment Terms</h3>
+                    <p id="prefill-terms-text"></p>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.35rem;" id="agent-text"></p>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="carrierName">Carrier Legal Business Name *</label>
+                        <input type="text" id="carrierName" placeholder="e.g. Miller Trucking LLC" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="carrierDba">DBA (Doing Business As)</label>
+                        <input type="text" id="carrierDba" placeholder="e.g. Rapid Freight">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mcNumber">MC Number *</label>
+                        <input type="text" id="mcNumber" placeholder="e.g. 1727211" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dotNumber">USDOT Number *</label>
+                        <input type="text" id="dotNumber" placeholder="e.g. 4400314" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="businessAddress">Business Address *</label>
+                        <input type="text" id="businessAddress" placeholder="Street Address, City, State, ZIP" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="carrierPhone">Phone Number *</label>
+                        <input type="tel" id="carrierPhone" placeholder="e.g. (555) 019-2834" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="carrierEmail">Email Address *</label>
+                        <input type="email" id="carrierEmail" placeholder="e.g. dispatch@carrier.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ownerName">Authorized Representative Name *</label>
+                        <input type="text" id="ownerName" placeholder="Printed Full Name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="truckDetails">Number of Trucks & Type *</label>
+                        <input type="text" id="truckDetails" placeholder="e.g. 2 Box Trucks, 1 Dry Van" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 2: LEGAL AGREEMENT -->
+            <div class="step-content" data-step="2">
+                <h2 class="step-title">
+                    <span style="color: var(--accent);">02.</span> Agreement & Power of Attorney
+                </h2>
+                
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                    Please read the terms below carefully. You will be signing this document in the next step.
+                </p>
+
+                <div class="terms-container">
+                    <h3 style="text-align: center; margin-bottom: 1.5rem; text-transform: uppercase;">DISPATCH - CARRIER AGREEMENT</h3>
+                    
+                    <p>This Dispatch-CARRIER Agreement (hereinafter “Agreement”) is made and entered into as of the date of electronic submission, between <strong>DS NOW</strong> (“DISPATCHER”) and the <strong>CARRIER</strong> whose details are specified in Step 1.</p>
+                    
+                    <h3>RECITALS</h3>
+                    <p><strong>WHEREAS</strong>, DISPATCHER is in the business of providing load matching services between Freight Brokers, Freight Forwarders, Direct Shippers, and CARRIER; and</p>
+                    <p><strong>WHEREAS</strong>, CARRIER wishes to retain the services of DISPATCHER to provide load matching, rate negotiation, and administrative services, and DISPATCHER agrees to provide such services under the terms and conditions outlined below.</p>
+                    
+                    <h3>1. OBLIGATIONS OF THE DISPATCHER</h3>
+                    <ol>
+                        <li>DISPATCHER agrees to handle paperwork and phone/fax calls to and from Brokers and Shippers to secure cargo loads for CARRIER within their operating authority.</li>
+                        <li>DISPATCHER will make 100% effort to keep CARRIER's trucks loaded based on instructions provided.</li>
+                        <li>CARRIER will be contacted regarding every load found, and retains absolute authority to accept or reject any load.</li>
+                        <li>DISPATCHER bears no financial or legal responsibility for the transactions, cargo damage, or claims arising between CARRIER and Shippers/Brokers.</li>
+                    </ol>
+
+                    <h3>2. OBLIGATIONS OF THE CARRIER</h3>
+                    <ol>
+                        <li>CARRIER agrees to pay DISPATCHER in accordance with the payment terms specified in this Agreement.</li>
+                        <li>CARRIER does not pay for non-working weeks where no loads are booked by DISPATCHER.</li>
+                        <li>CARRIER grants DISPATCHER authority to provide signatures on rate confirmation sheets, invoices, and associated paperwork necessary for securing cargo and billing.</li>
+                        <li>CARRIER agrees to pay DISPATCHER promptly following receipt of load invoice and confirmation sheet.</li>
+                    </ol>
+
+                    <h3>3. PAYMENT TERMS</h3>
+                    <div class="info-box highlight" style="margin: 1rem 0;">
+                        <p id="terms-payment-display" style="font-weight: 600; color: var(--primary);"></p>
+                    </div>
+                    <p>Failure to pay invoices for services rendered will result in immediate termination of dispatch services. Payments are due to DISPATCHER regardless of outstanding broker payments due to CARRIER.</p>
+
+                    <h3>4. INDEMNIFICATION</h3>
+                    <p>CARRIER agrees to hold DISPATCHER harmless and indemnify DISPATCHER from any liability, losses, or damages arising from cargo transported by CARRIER, personal injury, property damage, or compliance violations occurring during the transportation of freight.</p>
+
+                    <h3>5. GOVERNING LAW</h3>
+                    <p>This Agreement shall be governed by and construed in accordance with the laws of the State of Texas, and any disputes shall be resolved in courts of competent jurisdiction in Harris County, Texas.</p>
+
+                    <h3 style="text-align: center; margin: 2rem 0 1rem 0; text-transform: uppercase;">LIMITED POWER OF ATTORNEY</h3>
+                    <p><strong>BE IT KNOWN BY ALL MEN</strong> that this Limited Power of Attorney is given by <strong>CARRIER (as "Principal")</strong> to <strong>DS NOW (as "Attorney-in-Fact")</strong>.</p>
+                    <p>CARRIER hereby appoints DS NOW to act on its behalf in a limited capacity to perform professional truck dispatch services, including: negotiating freight rates, obtaining Insurance Certificates, signing rate confirmations, and executing broker setup packages required to contract loads of freight for CARRIER.</p>
+                    <p>This power is limited strictly to dispatch administrative operations and does not grant any other financial or medical decision-making powers. This authority remains active unless revoked in writing with a 10-day notice.</p>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="acceptTerms" required>
+                    <label for="acceptTerms">
+                        I hereby declare that I am authorized to bind the Carrier company, and I agree to all the terms, conditions, and the Limited Power of Attorney set forth in this Dispatch-Carrier Agreement.
+                    </label>
+                </div>
+            </div>
+
+            <!-- STEP 3: DIGITAL SIGNATURE -->
+            <div class="step-content" data-step="3">
+                <h2 class="step-title">
+                    <span style="color: var(--accent);">03.</span> Electronic Signature
+                </h2>
+                
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
+                    Use your finger (on touchscreens) or your mouse to draw your signature inside the box below.
+                </p>
+
+                <div class="signature-box">
+                    <label style="display: block; margin-bottom: 0.5rem; text-align: left; font-weight: 600; color: var(--primary);">
+                        Draw Your Signature *
+                    </label>
+                    <div class="signature-canvas-wrapper">
+                        <canvas id="signature-canvas"></canvas>
+                    </div>
+                    <div class="signature-actions">
+                        <button type="button" class="btn-secondary" id="clear-signature">Clear Signature</button>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 1.5rem;">
+                    <label for="signDate">Date of Signature</label>
+                    <input type="text" id="signDate" readonly style="background-color: var(--background);">
+                </div>
+            </div>
+
+            <!-- STEP 4: DOCUMENT UPLOADS -->
+            <div class="step-content" data-step="4">
+                <h2 class="step-title">
+                    <span style="color: var(--accent);">04.</span> Upload Required Documents
+                </h2>
+                
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
+                    Please upload copies of the following documents to complete your onboarding process. Maximum size is 10MB per file.
+                </p>
+
+                <!-- Document 1: W9 -->
+                <div class="form-group">
+                    <label style="font-weight: 600; color: var(--primary);">1. Completed W9 Form *</label>
+                    <div class="upload-zone" id="zone-w9">
+                        <svg viewBox="0 0 24 24"><path d="M19 12v7H5v-7H3v7c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zm-6 .67l2.59-2.58L17 11.5l-5 5-5-5 1.41-1.41L11 12.67V3h2v9.67z"/></svg>
+                        <p><strong>Click to upload</strong> or drag and drop W9 file</p>
+                        <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem;">Accepts PDF, JPG, PNG</p>
+                        <input type="file" id="file-w9" accept=".pdf,.jpg,.jpeg,.png" required>
+                        <div class="file-status" id="status-w9">✓ File Selected: <span class="filename"></span></div>
+                    </div>
+                </div>
+
+                <!-- Document 2: MC Authority -->
+                <div class="form-group">
+                    <label style="font-weight: 600; color: var(--primary);">2. Motor Carrier (MC) Authority Letter *</label>
+                    <div class="upload-zone" id="zone-mc">
+                        <svg viewBox="0 0 24 24"><path d="M19 12v7H5v-7H3v7c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zm-6 .67l2.59-2.58L17 11.5l-5 5-5-5 1.41-1.41L11 12.67V3h2v9.67z"/></svg>
+                        <p><strong>Click to upload</strong> or drag and drop MC Letter</p>
+                        <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem;">Accepts PDF, JPG, PNG</p>
+                        <input type="file" id="file-mc" accept=".pdf,.jpg,.jpeg,.png" required>
+                        <div class="file-status" id="status-mc">✓ File Selected: <span class="filename"></span></div>
+                    </div>
+                </div>
+
+                <!-- Document 3: COI -->
+                <div class="form-group">
+                    <label style="font-weight: 600; color: var(--primary);">3. Certificate of Insurance (COI) *</label>
+                    <div class="upload-zone" id="zone-coi">
+                        <svg viewBox="0 0 24 24"><path d="M19 12v7H5v-7H3v7c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zm-6 .67l2.59-2.58L17 11.5l-5 5-5-5 1.41-1.41L11 12.67V3h2v9.67z"/></svg>
+                        <p><strong>Click to upload</strong> or drag and drop Certificate of Insurance</p>
+                        <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem;">Accepts PDF, JPG, PNG</p>
+                        <input type="file" id="file-coi" accept=".pdf,.jpg,.jpeg,.png" required>
+                        <div class="file-status" id="status-coi">✓ File Selected: <span class="filename"></span></div>
+                    </div>
+                </div>
+
+                <!-- Document 4: Notice of Assignment (NOA) -->
+                <div class="form-group">
+                    <label style="font-weight: 600; color: var(--primary);">4. Notice of Assignment (NOA) *</label>
+                    <div class="upload-zone" id="zone-noa">
+                        <svg viewBox="0 0 24 24"><path d="M19 12v7H5v-7H3v7c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zm-6 .67l2.59-2.58L17 11.5l-5 5-5-5 1.41-1.41L11 12.67V3h2v9.67z"/></svg>
+                        <p><strong>Click to upload</strong> or drag and drop Notice of Assignment</p>
+                        <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem;">Accepts PDF, JPG, PNG</p>
+                        <input type="file" id="file-noa" accept=".pdf,.jpg,.jpeg,.png" required>
+                        <div class="file-status" id="status-noa">✓ File Selected: <span class="filename"></span></div>
+                    </div>
+                </div>
+
+                <!-- Document 5: Voided Check -->
+                <div class="form-group">
+                    <label style="font-weight: 600; color: var(--primary);">5. Voided Check *</label>
+                    <div class="upload-zone" id="zone-voided">
+                        <svg viewBox="0 0 24 24"><path d="M19 12v7H5v-7H3v7c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zm-6 .67l2.59-2.58L17 11.5l-5 5-5-5 1.41-1.41L11 12.67V3h2v9.67z"/></svg>
+                        <p><strong>Click to upload</strong> or drag and drop Voided Check</p>
+                        <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem;">Accepts PDF, JPG, PNG</p>
+                        <input type="file" id="file-voided" accept=".pdf,.jpg,.jpeg,.png" required>
+                        <div class="file-status" id="status-voided">✓ File Selected: <span class="filename"></span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUCCESS CARD (HIDDEN BY DEFAULT) -->
+            <div class="step-content" id="success-screen">
+                <div class="success-card">
+                    <div class="success-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                        </svg>
+                    </div>
+                    <h2 style="color: var(--primary); font-size: 1.6rem; margin-bottom: 0.5rem;">Onboarding Completed Successfully!</h2>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem;" id="success-message">
+                        Thank you! Your signed agreement and onboarding documents have been generated and sent to our dispatch team.
+                    </p>
+                    
+                    <div class="loader" id="submission-loader"></div>
+                    
+                    <div style="margin-top: 2rem;">
+                        <button type="button" class="btn-primary" id="download-pkg-btn" style="display: none; margin: 0 auto;">
+                            Download Your Signed Agreement (.zip)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wizard Navigation Action Buttons -->
+            <div class="navigation-actions" id="wizard-navigation">
+                <button type="button" class="btn-secondary" id="btn-prev" style="visibility: hidden;">Back</button>
+                <button type="button" class="btn-primary" id="btn-next">Next</button>
+                <button type="submit" class="btn-accent" id="btn-submit" style="display: none;">Submit & Finalize</button>
+            </div>
+        </form>
+
+        <footer class="footer-credit">
+            Powered by DS Now Carrier Onboarding Portal
+        </footer>
+    </div>
+
+    <!-- HIDDEN PDF DOCUMENT LAYOUT (RENDERED DIRECTLY TO PDF VIA html2pdf.js) -->
+    <div id="pdf-template-wrapper">
+        <div style="border: 2px solid #12284c; padding: 30px; position: relative;">
+            
+            <!-- Logo & Brand Header in PDF -->
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 30px;">
+                <tr>
+                    <td style="width: 70px; vertical-align: middle;">
+                        <!-- SVG Logo rendered in PDF -->
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="60" height="60">
+                            <circle cx="70" cy="30" r="12" stroke="#f26522" stroke-width="5" fill="none" />
+                            <rect x="15" y="38" width="40" height="32" rx="3" stroke="#12284c" stroke-width="5" fill="none" />
+                            <path d="M 55 48 L 70 48 L 80 58 L 80 70 L 55 70 Z" stroke="#12284c" stroke-width="5" fill="none" stroke-linejoin="round" />
+                            <circle cx="30" cy="74" r="7" stroke="#12284c" stroke-width="5" fill="#ffffff" />
+                            <circle cx="68" cy="74" r="7" stroke="#12284c" stroke-width="5" fill="#ffffff" />
+                        </svg>
+                    </td>
+                    <td style="padding-left: 15px; vertical-align: middle;">
+                        <h1 style="color: #12284c; font-size: 26px; margin: 0; font-weight: 700; letter-spacing: -0.5px;">DS NOW</h1>
+                        <p style="color: #64748b; font-size: 11px; margin: 2px 0 0 0; text-transform: uppercase; font-weight: 600;">Professional Dispatch-Carrier Agreement</p>
+                    </td>
+                </tr>
+            </table>
+
+            <h2 style="text-align: center; color: #12284c; font-size: 18px; margin-bottom: 25px; text-transform: uppercase; border-bottom: 2px solid #12284c; padding-bottom: 8px;">DISPATCH - CARRIER AGREEMENT</h2>
+
+            <p style="font-size: 12px; line-height: 1.5; margin-bottom: 15px;">
+                This Dispatch-CARRIER Agreement (hereinafter “Agreement”) is made and entered into on this 
+                <span id="pdf-date" style="border-bottom: 1px solid #12284c; font-weight: 600;"></span> (the “Effective Date”), by and between:
+            </p>
+
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 11px;">
+                <tr>
+                    <td style="width: 50%; padding: 8px; border: 1px solid #cbd5e1; background: #f8fafc;">
+                        <strong>DISPATCHER:</strong><br>
+                        <strong>DS NOW</strong><br>
+                        Address: 100 Independence Pl, Suite 214<br>
+                        Tyler, TX 75703<br>
+                        Email: dispatch@dsnow.com
+                    </td>
+                    <td style="width: 50%; padding: 8px; border: 1px solid #cbd5e1; background: #f8fafc;">
+                        <strong>CARRIER:</strong><br>
+                        <strong id="pdf-carrier-name"></strong><br>
+                        DBA: <span id="pdf-carrier-dba"></span><br>
+                        MC#: <span id="pdf-mc-number"></span> | DOT#: <span id="pdf-dot-number"></span><br>
+                        Address: <span id="pdf-carrier-address"></span>
+                    </td>
+                </tr>
+            </table>
+
+            <h3 style="color: #12284c; font-size: 12px; margin-top: 15px; margin-bottom: 8px; text-transform: uppercase;">RECITALS</h3>
+            <p style="font-size: 11px; line-height: 1.5; margin-bottom: 8px;">
+                <strong>WHEREAS</strong>, DISPATCHER is in the business of providing load matching services between Freight Brokers, Freight Forwarders, Direct Shippers, and CARRIER; and<br>
+                <strong>WHEREAS</strong>, CARRIER wishes to retain the services of DISPATCHER to provide load matching, rate negotiation, and administrative services, and DISPATCHER agrees to provide such services under the terms and conditions outlined below.
+            </p>
+
+            <h3 style="color: #12284c; font-size: 12px; margin-top: 15px; margin-bottom: 8px; text-transform: uppercase;">1. OBLIGATIONS OF THE DISPATCHER</h3>
+            <p style="font-size: 11px; line-height: 1.5; margin-bottom: 8px;">
+                1.1 DISPATCHER agrees to handle paperwork and phone/fax calls to and from Brokers and Shippers to secure cargo loads for CARRIER within their operating authority.<br>
+                1.2 DISPATCHER will make 100% effort to keep CARRIER's trucks loaded based on instructions provided.<br>
+                1.3 CARRIER will be contacted regarding every load found, and retains absolute authority to accept or reject any load.<br>
+                1.4 DISPATCHER bears no financial or legal responsibility for the transactions, cargo damage, or claims arising between CARRIER and Shippers/Brokers.
+            </p>
+
+            <h3 style="color: #12284c; font-size: 12px; margin-top: 15px; margin-bottom: 8px; text-transform: uppercase;">2. OBLIGATIONS OF THE CARRIER</h3>
+            <p style="font-size: 11px; line-height: 1.5; margin-bottom: 8px;">
+                2.1 CARRIER agrees to pay DISPATCHER in accordance with the payment terms specified in Section 3 of this Agreement.<br>
+                2.2 CARRIER does not pay for non-working weeks where no loads are booked by DISPATCHER.<br>
+                2.3 CARRIER grants DISPATCHER authority to provide signatures on rate confirmation sheets, invoices, and associated paperwork necessary for securing cargo and billing.<br>
+                2.4 CARRIER agrees to pay DISPATCHER promptly following receipt of load invoice and confirmation sheet.
+            </p>
+
+            <h3 style="color: #12284c; font-size: 12px; margin-top: 15px; margin-bottom: 8px; text-transform: uppercase;">3. PAYMENT TERMS</h3>
+            <div style="background: #f8fafc; border-left: 4px solid #f26522; padding: 10px; font-size: 11px; font-weight: 600; color: #12284c; margin-bottom: 8px;">
+                Agreed Billing Rate: <span id="pdf-payment-display"></span>
+            </div>
+            <p style="font-size: 11px; line-height: 1.5; margin-bottom: 8px;">
+                Failure to pay invoices for services rendered will result in immediate termination of dispatch services. Payments are due to DISPATCHER regardless of outstanding broker payments due to CARRIER.
+            </p>
+
+            <h3 style="color: #12284c; font-size: 12px; margin-top: 15px; margin-bottom: 8px; text-transform: uppercase;">4. INDEMNIFICATION</h3>
+            <p style="font-size: 11px; line-height: 1.5; margin-bottom: 8px;">
+                CARRIER agrees to hold DISPATCHER harmless and indemnify DISPATCHER from any liability, losses, or damages arising from cargo transported by CARRIER, personal injury, property damage, or compliance violations occurring during the transportation of freight.
+            </p>
+
+            <h3 style="color: #12284c; font-size: 12px; margin-top: 15px; margin-bottom: 8px; text-transform: uppercase;">5. GOVERNING LAW</h3>
+            <p style="font-size: 11px; line-height: 1.5; margin-bottom: 12px;">
+                This Agreement shall be governed by and construed in accordance with the laws of the State of Texas, and any disputes shall be resolved in courts of competent jurisdiction in Harris County, Texas.
+            </p>
+
+            <!-- Page Break For Power of Attorney -->
+            <div class="html2pdf__page-break"></div>
+
+            <h2 style="text-align: center; color: #12284c; font-size: 16px; margin-top: 20px; margin-bottom: 25px; text-transform: uppercase; border-bottom: 2px solid #12284c; padding-bottom: 8px;">LIMITED POWER OF ATTORNEY</h2>
+            
+            <p style="font-size: 11px; line-height: 1.5; margin-bottom: 12px;">
+                <strong>BE IT KNOWN BY ALL MEN</strong> that this Limited Power of Attorney is given by 
+                <strong><span id="pdf-carrier-name-poa"></span> (hereinafter "Principal")</strong> to 
+                <strong>DS NOW (hereinafter "Attorney-in-Fact")</strong>.
+            </p>
+            <p style="font-size: 11px; line-height: 1.5; margin-bottom: 12px;">
+                The Principal hereby appoints DS NOW to act as its attorney-in-fact and to do in its name and on its behalf anything that the Principal can lawfully do by an attorney, which is limited strictly to: professional truck dispatch services, obtaining insurance certificates from the Principal's insurance agency, signing rate confirmations, and executing broker carrier setups for the purpose of contracting loads of freight to be hauled by Principal.
+            </p>
+            <p style="font-size: 11px; line-height: 1.5; margin-bottom: 12px;">
+                <strong>NOTICE:</strong> This legal document grants you (Principal) the right to transfer limited operational powers to DS NOW. It only remains in effect until the completion of said acts, or until revoked in writing. Principal continues to retain all financial and medical decision-making powers. All parties authorizing this agreement must be at least 18 years of age and acting under no outside constraint or influence.
+            </p>
+
+            <h3 style="color: #12284c; font-size: 12px; margin-top: 25px; margin-bottom: 15px; text-transform: uppercase;">EXECUTION & SIGNATURES</h3>
+
+            <table style="width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 11px;">
+                <tr>
+                    <td style="width: 50%; padding-right: 20px; vertical-align: top;">
+                        <strong style="color: #12284c;">ATTORNEY-IN-FACT:</strong><br>
+                        DS NOW<br><br>
+                        <!-- Digital Signature Placeholder for Dispatcher -->
+                        <div style="font-family: 'Courier New', monospace; font-size: 18px; color: #1d3f72; border-bottom: 1px solid #cbd5e1; padding-bottom: 5px; height: 50px; display: flex; align-items: flex-end;">
+                            DS NOW Dispatch Team
+                        </div>
+                        <div style="font-size: 9px; color: #64748b; margin-top: 5px;">Authorized Signature for DS NOW</div>
+                    </td>
+                    <td style="width: 50%; padding-left: 20px; vertical-align: top;">
+                        <strong style="color: #12284c;">PRINCIPAL (CARRIER):</strong><br>
+                        Authorized Representative: <span id="pdf-rep-name" style="font-weight: 600;"></span><br><br>
+                        <!-- Rendered Signature Image -->
+                        <div style="border-bottom: 1px solid #cbd5e1; height: 50px; display: flex; align-items: flex-end;">
+                            <img id="pdf-signature-img" src="" alt="Carrier Signature" style="max-height: 48px; max-width: 250px; display: none;">
+                        </div>
+                        <div style="font-size: 9px; color: #64748b; margin-top: 5px;">Carrier Electronic Signature</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding-top: 15px;">
+                        Date: <span id="pdf-dispatcher-date" style="font-weight: 600;"></span>
+                    </td>
+                    <td style="padding-top: 15px; padding-left: 20px;">
+                        Date Signed: <span id="pdf-sign-date" style="font-weight: 600;"></span><br>
+                        Signing IP Address: <span id="pdf-ip-address" style="font-family: monospace; font-size: 10px; color: #64748b;">Generating...</span>
+                    </td>
+                </tr>
+            </table>
+
+            <div style="margin-top: 40px; border-top: 1px solid #cbd5e1; padding-top: 10px; font-size: 9px; color: #94a3b8; text-align: center;">
+                Document electronically compiled and audit-certified by DS Now Onboarding Secure Systems.
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

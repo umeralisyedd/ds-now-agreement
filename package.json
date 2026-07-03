@@ -1,0 +1,20 @@
+{
+  "name": "ds-now-agreement-portal",
+  "version": "1.0.0",
+  "description": "Onboarding & Dispatch-Carrier Agreement Portal for DS Now",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vite"
+  },
+  "keywords": [
+    "dispatch",
+    "carrier",
+    "agreement",
+    "onboarding"
+  ],
+  "author": "DS Now Dev Team",
+  "license": "ISC",
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}
